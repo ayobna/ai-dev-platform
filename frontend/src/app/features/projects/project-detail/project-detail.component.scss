@@ -1,0 +1,42 @@
+.detail-header {
+  margin-bottom: 2rem;
+
+  .back-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.875rem;
+    &:hover { color: var(--primary-color); }
+  }
+
+  h1 { margin: 0.5rem 0; }
+  .description { color: var(--text-secondary); }
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 1.5rem;
+}
+
+.info-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.5rem;
+
+  h3 { margin-bottom: 1rem; }
+
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem 1rem;
+
+    dt { font-weight: 600; color: var(--text-secondary); }
+    dd { margin: 0; }
+  }
+
+  .placeholder-text {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+  }
+}

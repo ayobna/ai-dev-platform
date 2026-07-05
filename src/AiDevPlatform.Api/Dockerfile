@@ -1,0 +1,22 @@
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-preview AS base
+WORKDIR /app
+EXPOSE 8080
+
+FROM mcr.microsoft.com/dotnet/sdk:10.0-preview AS build
+WORKDIR /src
+COPY ["src/AiDevPlatform.Api/AiDevPlatform.Api.csproj", "src/AiDevPlatform.Api/"]
+COPY ["src/AiDevPlatform.Infrastructure/AiDevPlatform.Infrastructure.csproj", "src/AiDevPlatform.Infrastructure/"]
+COPY ["src/AiDevPlatform.Application/AiDevPlatform.Application.csproj", "src/AiDevPlatform.Application/"]
+COPY ["src/AiDevPlatform.Domain/AiDevPlatform.Domain.csproj", "src/AiDevPlatform.Domain/"]
+RUN dotnet restore "src/AiDevPlatform.Api/AiDevPlatform.Api.csproj"
+COPY . .
+WORKDIR "/src/src/AiDevPlatform.Api"
+RUN dotnet build -c Release -o /app/build
+
+FROM build AS publish
+RUN dotnet publish -c Release -o /app/publish /p:UseAppHost=false
+
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+ENTRYPOINT ["dotnet", "AiDevPlatform.Api.dll"]

@@ -1,0 +1,59 @@
+<div class="projects-page">
+  <div class="page-header">
+    <h1>Projects</h1>
+    <button class="btn-primary" (click)="showCreateForm = !showCreateForm">
+      {{ showCreateForm ? 'Cancel' : '+ New Project' }}
+    </button>
+  </div>
+
+  @if (showCreateForm) {
+    <div class="create-form-card">
+      <h3>Create New Project</h3>
+      <form [formGroup]="createForm" (ngSubmit)="createProject()">
+        <div class="form-group">
+          <label for="name">Project Name *</label>
+          <input id="name" type="text" formControlName="name" placeholder="My Awesome Project">
+        </div>
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" formControlName="description" placeholder="Brief project description"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="gitHubUrl">GitHub URL</label>
+          <input id="gitHubUrl" type="url" formControlName="gitHubUrl" placeholder="https://github.com/user/repo">
+        </div>
+        <button type="submit" [disabled]="createForm.invalid" class="btn-primary">Create Project</button>
+      </form>
+    </div>
+  }
+
+  @if (loading) {
+    <div class="loading">Loading projects...</div>
+  } @else if (projects.length === 0) {
+    <div class="empty-state">
+      <h3>No projects yet</h3>
+      <p>Click "New Project" to create your first project.</p>
+    </div>
+  } @else {
+    <div class="project-grid">
+      @for (project of projects; track project.id) {
+        <div class="project-card">
+          <div class="card-header">
+            <h3>{{ project.name }}</h3>
+            <button class="btn-danger-sm" (click)="deleteProject(project.id)">Delete</button>
+          </div>
+          <p>{{ project.description || 'No description' }}</p>
+          @if (project.gitHubUrl) {
+            <a [href]="project.gitHubUrl" target="_blank" class="github-link">GitHub</a>
+          }
+          <div class="project-meta">
+            <span>{{ project.sourceFileCount }} files</span>
+            <span>{{ project.analysisRunCount }} analyses</span>
+            <span>{{ project.createdAt | date:'short' }}</span>
+          </div>
+          <a [routerLink]="['/projects', project.id]" class="btn-secondary">View Details</a>
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,46 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <a routerLink="/projects" class="btn-primary">View All Projects</a>
+  </div>
+
+  @if (loading) {
+    <div class="loading">Loading projects...</div>
+  } @else if (projects.length === 0) {
+    <div class="empty-state">
+      <h3>No projects yet</h3>
+      <p>Create your first project to start analyzing code with AI agents.</p>
+      <a routerLink="/projects" class="btn-primary">Create Project</a>
+    </div>
+  } @else {
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-value">{{ projects.length }}</span>
+        <span class="stat-label">Total Projects</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ totalAnalyses }}</span>
+        <span class="stat-label">Analysis Runs</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ totalFiles }}</span>
+        <span class="stat-label">Source Files</span>
+      </div>
+    </div>
+
+    <h2>Recent Projects</h2>
+    <div class="project-grid">
+      @for (project of projects.slice(0, 6); track project.id) {
+        <div class="project-card">
+          <h3>{{ project.name }}</h3>
+          <p>{{ project.description || 'No description' }}</p>
+          <div class="project-meta">
+            <span>{{ project.sourceFileCount }} files</span>
+            <span>{{ project.analysisRunCount }} analyses</span>
+          </div>
+          <a [routerLink]="['/projects', project.id]" class="btn-secondary">View Details</a>
+        </div>
+      }
+    </div>
+  }
+</div>

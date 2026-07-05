@@ -1,0 +1,47 @@
+<div class="project-detail">
+  @if (loading) {
+    <div class="loading">Loading project...</div>
+  } @else if (!project) {
+    <div class="empty-state">
+      <h3>Project not found</h3>
+      <a routerLink="/projects" class="btn-secondary">Back to Projects</a>
+    </div>
+  } @else {
+    <div class="detail-header">
+      <a routerLink="/projects" class="back-link">&larr; Back to Projects</a>
+      <h1>{{ project.name }}</h1>
+      <p class="description">{{ project.description || 'No description provided' }}</p>
+    </div>
+
+    <div class="detail-grid">
+      <div class="info-card">
+        <h3>Project Info</h3>
+        <dl>
+          <dt>Created</dt>
+          <dd>{{ project.createdAt | date:'medium' }}</dd>
+          @if (project.updatedAt) {
+            <dt>Last Updated</dt>
+            <dd>{{ project.updatedAt | date:'medium' }}</dd>
+          }
+          @if (project.gitHubUrl) {
+            <dt>GitHub</dt>
+            <dd><a [href]="project.gitHubUrl" target="_blank">{{ project.gitHubUrl }}</a></dd>
+          }
+          <dt>Source Files</dt>
+          <dd>{{ project.sourceFileCount }}</dd>
+          <dt>Analysis Runs</dt>
+          <dd>{{ project.analysisRunCount }}</dd>
+        </dl>
+      </div>
+
+      <div class="info-card">
+        <h3>AI Analysis</h3>
+        <p class="placeholder-text">
+          Analysis features will be available in Phase 2.
+          Upload source files and run AI agents to analyze your code.
+        </p>
+        <button class="btn-primary" disabled>Run Analysis (Coming Soon)</button>
+      </div>
+    </div>
+  }
+</div>

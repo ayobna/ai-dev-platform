@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AiDevPlatform.Api/AiDevPlatform.Api.csproj" />
+    <Project Path="src/AiDevPlatform.Application/AiDevPlatform.Application.csproj" />
+    <Project Path="src/AiDevPlatform.Domain/AiDevPlatform.Domain.csproj" />
+    <Project Path="src/AiDevPlatform.Infrastructure/AiDevPlatform.Infrastructure.csproj" />
+  </Folder>
+</Solution>
